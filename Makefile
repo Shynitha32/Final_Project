@@ -18,3 +18,7 @@ install:
 docker-report:
 	mkdir -p report 
 	docker run --rm -v "$$(pwd)/report:/home/rstudio/project/report" shynitha32/yrbss_project:latest
+
+docker-report-windows:
+	mkdir -p report
+	docker run --rm -v "/$$(pwd)/report:/home/rstudio/project/report" shynitha32/yrbss_project:latest

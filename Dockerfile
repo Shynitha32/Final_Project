@@ -1,5 +1,7 @@
 FROM rocker/tidyverse:4.5.1 AS base
 
+RUN apt-get update && apt-get install -y libnode-dev
+
 RUN mkdir /home/rstudio/project
 WORKDIR /home/rstudio/project
 
@@ -17,6 +19,8 @@ RUN Rscript -e "renv::restore(prompt = FALSE)"
 ###### DO NOT EDIT STAGE 1 BUILD LINES ABOVE ######
 
 FROM rocker/tidyverse:4.5.1
+
+RUN apt-get update && apt-get install -y libnode-dev
 
 RUN mkdir /home/rstudio/project
 
@@ -40,7 +44,3 @@ COPY figure/code/ figure/code/
 COPY figure/report_figure.Rmd figure/
 
 CMD make report_combined.html && mv report_combined.html report/
-
-
-
-
