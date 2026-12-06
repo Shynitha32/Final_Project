@@ -12,3 +12,9 @@ figure/output/figure.png: figure/code/make_figure.R data/data.rds
 
 install:
 	Rscript -e "renv::restore(prompt = FALSE)"
+	
+.PHONY: docker-report
+
+docker-report:
+	mkdir -p report 
+	docker run --rm -v "$$(pwd)/report:/home/rstudio/project/report" shynitha32/yrbss_project:latest
